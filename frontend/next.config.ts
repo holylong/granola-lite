@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
+import path from 'path';
 
 const nextConfig: NextConfig = {
+  // 配置路径别名
+  pageExtensions: ['ts', 'tsx', 'js', 'jsx'],
+  compiler: {
+    // 启用 styled-components
+    styledComponents: false,
+  },
   // 实验性功能
   experimental: {
     // 启用优化的包导入
@@ -29,6 +36,12 @@ const nextConfig: NextConfig = {
   },
   
   webpack: (config, { isServer, dev }) => {
+    // 配置路径别名
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@': path.resolve(__dirname, './src'),
+    };
+    
     // 忽略 Node.js 模块在客户端的使用
     if (!isServer) {
       config.resolve.fallback = {
